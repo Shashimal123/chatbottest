@@ -1,0 +1,38 @@
+﻿[
+  {
+    "query": "How should I plan study for several assignments?",
+    "relevant": ["study_planning.md", "time_management.md"]
+  },
+  {
+    "query": "My grades are dropping, what can I do?",
+    "relevant": ["study_planning.md"]
+  },
+  {
+    "query": "I panic before every exam, how can I cope?",
+    "relevant": ["exam_stress.md", "adjustment_wellbeing.md"]
+  },
+  {
+    "query": "How should I revise for final exams?",
+    "relevant": ["exam_stress.md", "study_planning.md"]
+  },
+  {
+    "query": "I keep procrastinating and missing deadlines",
+    "relevant": ["time_management.md", "study_planning.md"]
+  },
+  {
+    "query": "I feel lonely since I started university",
+    "relevant": ["adjustment_wellbeing.md", "support_services.md"]
+  },
+  {
+    "query": "I have been feeling low and anxious lately",
+    "relevant": ["adjustment_wellbeing.md", "exam_stress.md", "support_services.md"]
+  },
+  {
+    "query": "I cannot afford my fees this semester",
+    "relevant": ["financial.md", "support_services.md"]
+  },
+  {
+    "query": "How can a student counsellor help me?",
+    "relevant": ["support_services.md", "adjustment_wellbeing.md"]
+  }
+]

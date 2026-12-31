@@ -1,0 +1,39 @@
+@prefix : <http://example.org/counsel#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+:Student a owl:Class . :StudentConcern a owl:Class . :SupportResource a owl:Class .
+:AcademicConcern rdfs:subClassOf :StudentConcern . :WellbeingConcern rdfs:subClassOf :StudentConcern .
+:FinancialConcern rdfs:subClassOf :StudentConcern .
+:StudyPlanning rdfs:subClassOf :AcademicConcern . :TimeManagement rdfs:subClassOf :AcademicConcern .
+:ExaminationStress rdfs:subClassOf :AcademicConcern, :WellbeingConcern .
+:UniversityAdjustment rdfs:subClassOf :WellbeingConcern .
+:GuidanceDocument rdfs:subClassOf :SupportResource . :ReferralService rdfs:subClassOf :SupportResource .
+:CounsellingSupport rdfs:subClassOf :ReferralService . :AcademicAdvising rdfs:subClassOf :ReferralService .
+:hasConcern a owl:ObjectProperty ; rdfs:domain :Student ; rdfs:range :StudentConcern .
+:supportedBy a owl:ObjectProperty . :recommendsResource a owl:ObjectProperty .
+:requiresReferral a owl:ObjectProperty ; rdfs:range :ReferralService .
+:relatedTo a owl:ObjectProperty . :documentedIn a owl:ObjectProperty . :applicableTo a owl:ObjectProperty .
+:title a owl:DatatypeProperty . :description a owl:DatatypeProperty . :source a owl:DatatypeProperty .
+:eligibility a owl:DatatypeProperty . :keyword a owl:DatatypeProperty .
+
+:counsellor a :CounsellingSupport ; :title "Student counselling service" ; :eligibility "Check with your university" ; :applicableTo :stress, :adjust .
+:adviser a :AcademicAdvising ; :title "Academic adviser" ; :eligibility "Check with your university" ; :applicableTo :planning .
+:docPlan a :GuidanceDocument ; :source "study_planning.md" .
+:docExam a :GuidanceDocument ; :source "exam_stress.md" .
+:docTime a :GuidanceDocument ; :source "time_management.md" .
+:docWell a :GuidanceDocument ; :source "adjustment_wellbeing.md" .
+:docMoney a :GuidanceDocument ; :source "financial.md" .
+:docServices a :GuidanceDocument ; :source "support_services.md" .
+
+:planning a :StudyPlanning ; :title "Study planning" ; :keyword "study plan", "plan my stud", "grades", "assignment", "failing", "coursework" ;
+  :documentedIn :docPlan ; :supportedBy :adviser ; :relatedTo :time .
+:time a :TimeManagement ; :title "Time management" ; :keyword "time", "deadline", "procrastinat", "schedule" ;
+  :documentedIn :docTime ; :relatedTo :planning .
+:stress a :ExaminationStress ; :title "Examination stress" ; :keyword "exam", "revision", "panic" ;
+  :documentedIn :docExam ; :relatedTo :time, :adjust ; :supportedBy :counsellor .
+:adjust a :UniversityAdjustment ; :title "Adjustment and wellbeing" ; :keyword "lonely", "homesick", "friends", "settle", "anxious", "feeling low", "wellbeing" ;
+  :documentedIn :docWell ; :supportedBy :counsellor ; :relatedTo :services .
+:money a :FinancialConcern ; :title "Financial concern" ; :keyword "money", "fees", "financial", "afford", "scholarship" ;
+  :documentedIn :docMoney, :docServices .
+:services a :StudentConcern ; :title "Support services" ; :keyword "counsell", "counselor", "adviser", "advisor", "support service" ;
+  :documentedIn :docServices ; :relatedTo :adjust ; :requiresReferral :counsellor .
